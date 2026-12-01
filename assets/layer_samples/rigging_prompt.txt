@@ -1,0 +1,14 @@
+Decompose this image into 11 layers with the following specifications:
+
+Number of layers: 11
+Layer 1: Front Hair. Brown front bangs and top hair covering the forehead and framing the upper face.
+Layer 2: Eyes. Large brown eyes with distinct irises, pupils, highlights, sclera, and simple upper eyelids.
+Layer 3: Eyebrows. Two short, gently curved dark brown eyebrows positioned above the respective eyes.
+Layer 4: Mouth. A small, simple curved dark line indicating a subtle smile centered on the lower face.
+Layer 5: Head (Source Base). Light peach skin base forming the face, ears, and neck, outlined in dark brown.
+Layer 6: Topwear. Light orange hoodie featuring a hood, dangling drawstrings, and a ribbed hem at the waist.
+Layer 7: Arms, Sleeves and Hands. Outstretched bare hands attached to outstretched light orange sleeves and cuffs.
+Layer 8: Bottomwear. Dark blue, short pleated skirt covering the waist and upper thigh area.
+Layer 9: Legs and Footwear (Both). Two unoccluded legs wearing white knee-high socks and reddish-brown flat shoes.
+Layer 10: Back Hair. Two rounded brown hair buns secured with dark hair ties positioned at the sides of the head.
+Layer 11: Background. Plain, solid light off-white backdrop with no visible gradients, shadows, or background symbols.

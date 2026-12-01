@@ -38,8 +38,8 @@ INFER = REPOSITORY / "infer.py"
 T2I_PROMPT = REPOSITORY / "assets" / "t2i_four_seasons_cabin_prompt.json"
 IMAGE_EDIT_INPUT = REPOSITORY / "tests" / "assets" / "smoke_input.png"
 IMAGE_EDIT_PROMPT = "Change the background to blue"
-LAYER_INPUT = REPOSITORY / "assets" / "layer_samples" / "card_making_input.png"
-LAYER_PROMPT = REPOSITORY / "assets" / "layer_samples" / "card_making_prompt.txt"
+LAYER_INPUT = REPOSITORY / "assets" / "layer_samples" / "christmas_poster_input.png"
+LAYER_PROMPT = REPOSITORY / "assets" / "layer_samples" / "christmas_poster_prompt.txt"
 LAYER_COUNT = 6
 
 

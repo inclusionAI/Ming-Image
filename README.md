@@ -1,18 +1,22 @@
 # Ming Image
 
 Ming Image is a family of models for visual-design generation and editable
-layer decomposition. **Ming-Image-0.2-Design** is the latest Design model,
-using the same inference code as 0.1 Design.
+layer decomposition. **Ming-Image-0.2-Design** and
+**Ming-Image-0.2-Design-Layer** are the latest 0.2 models, using the same
+inference code as the 0.1 releases.
 
 | Model | Task | Params (DiT) | Weights | Blog | Skills | Demo |
 | --- | --- | --- | --- | --- | --- | --- |
-| **Ming-Image-0.2-Design** | **Visual-design generation** | **6B** | [🤗 Hugging Face](https://huggingface.co/inclusionAI/Ming-Image-0.2-Design)<br>[🧩 ModelScope](https://www.modelscope.cn/models/inclusionAI/Ming-Image-0.2-Design) | — | [Design](https://github.com/inclusionAI/ling-cookbook/tree/main/resources/recommended-skills/ling-ui-design) · [PPT](https://github.com/inclusionAI/ling-cookbook/tree/main/resources/recommended-skills/image-to-editable-ppt) | — |
+| **Ming-Image-0.2-Design** | **Visual-design generation** | **6B** | [🤗 Hugging Face](https://huggingface.co/inclusionAI/Ming-Image-0.2-Design)<br>[🧩 ModelScope](https://www.modelscope.cn/models/inclusionAI/Ming-Image-0.2-Design) | [Blog](https://mp.weixin.qq.com/s/fOt8GVj06-r3Srjf3-2fTg) | [Design](https://github.com/inclusionAI/ling-cookbook/tree/main/resources/recommended-skills/ling-ui-design) · [PPT](https://github.com/inclusionAI/ling-cookbook/tree/main/resources/recommended-skills/image-to-editable-ppt) | — |
+| **Ming-Image-0.2-Design-Layer** | **Editable layer decomposition** | **6B** | [🤗 Hugging Face](https://huggingface.co/inclusionAI/Ming-Image-0.2-Design-Layer)<br>[🧩 ModelScope](https://www.modelscope.cn/models/inclusionAI/Ming-Image-0.2-Design-Layer) | [Blog](https://mp.weixin.qq.com/s/fOt8GVj06-r3Srjf3-2fTg) | [Design](https://github.com/inclusionAI/ling-cookbook/tree/main/resources/recommended-skills/ling-ui-design) · [PPT](https://github.com/inclusionAI/ling-cookbook/tree/main/resources/recommended-skills/image-to-editable-ppt) | — |
 | Ming-Image-0.1-Design | Visual-design generation | 6B | [🤗 Hugging Face](https://huggingface.co/inclusionAI/Ming-Image-0.1-Design)<br>[🧩 ModelScope](https://www.modelscope.cn/models/inclusionAI/Ming-Image-0.1-Design) | [Blog](https://mp.weixin.qq.com/s/VGdtxfM8kbHIQJw50VD_Sw) | [Design](https://github.com/inclusionAI/ling-cookbook/tree/main/resources/recommended-skills/ling-ui-design) · [PPT](https://github.com/inclusionAI/ling-cookbook/tree/main/resources/recommended-skills/image-to-editable-ppt) | [Try it](https://huggingface.co/spaces/hugging-apps/ming-image-0-1-design-demo) |
 | Ming-Image-0.1-Design-Layer | Editable layer decomposition | 6B | [🤗 Hugging Face](https://huggingface.co/inclusionAI/Ming-Image-0.1-Design-Layer)<br>[🧩 ModelScope](https://www.modelscope.cn/models/inclusionAI/Ming-Image-0.1-Design-Layer) | [Blog](https://mp.weixin.qq.com/s/VGdtxfM8kbHIQJw50VD_Sw) | [Design](https://github.com/inclusionAI/ling-cookbook/tree/main/resources/recommended-skills/ling-ui-design) · [PPT](https://github.com/inclusionAI/ling-cookbook/tree/main/resources/recommended-skills/image-to-editable-ppt) | [Try it](https://huggingface.co/spaces/Xiaolong-Wang/Ming-Image-0.1-Design-Layer) |
 
 Design models generate UI, infographics, posters, and text-rich compositions,
-including transparent-background images. The Layer model decomposes flattened
-designs into independently editable transparent layers.
+including transparent-background images. Layer models decompose flattened
+designs into independently editable transparent layers;
+**Ming-Image-0.2-Design-Layer** adds 2D character-rigging decomposition and
+bounding-box-guided decomposition.
 
 ## Leaderboard
 
@@ -64,6 +68,26 @@ designs into independently editable transparent layers.
   Harmonizing structure, light, and shadow in complex scenes.
 </p>
 
+### Ming-Image-0.2-Design-Layer
+
+<p align="center">
+  <a href="assets/model_cards/ming-image-0.2-design-layer-poster.webp"><img src="assets/model_cards/ming-image-0.2-design-layer-poster.webp" width="75%" alt="Ming-Image-0.2-Design-Layer general graphic-design layer decomposition showcase"></a><br>
+  <strong>General design decomposition</strong><br>
+  Decomposing editorial posters, e-commerce visuals, architectural graphics, and structured layouts into clean, independently editable RGBA layers.
+</p>
+
+<p align="center">
+  <a href="assets/model_cards/ming-image-0.2-design-layer-rigging.webp"><img src="assets/model_cards/ming-image-0.2-design-layer-rigging.webp" width="75%" alt="Ming-Image-0.2-Design-Layer 2D character-rigging decomposition showcase"></a><br>
+  <strong>Character-rigging decomposition</strong><br>
+  Separating headwear, hair, eyewear, facial features, limbs, garments, and background in front-to-back occlusion order for 2D animation.
+</p>
+
+<p align="center">
+  <a href="assets/model_cards/ming-image-0.2-design-layer-bbox.webp"><img src="assets/model_cards/ming-image-0.2-design-layer-bbox.webp" width="75%" alt="Ming-Image-0.2-Design-Layer bounding-box-guided decomposition showcase"></a><br>
+  <strong>Bounding-box-guided decomposition (no PE)</strong><br>
+  Extracting overlapping foreground objects directly from normalized <code>0–999</code> <code>xyxy</code> bounding boxes.
+</p>
+
 ### Ming-Image-0.1-Design and -Layer Models
 
 These examples were generated with the 0.1 Design and Layer models.
@@ -111,10 +135,11 @@ diffusion transformer always uses PyTorch SDPA internally. Selecting
 
 ## Inference
 
-**0.2 Design and 0.1 Design share the same inference code and options.**
-The text-to-image examples below use `inclusionAI/Ming-Image-0.2-Design`;
-substitute `inclusionAI/Ming-Image-0.1-Design` to run the earlier model.
-Layer decomposition continues to use `inclusionAI/Ming-Image-0.1-Design-Layer`.
+**The 0.2 and 0.1 releases share the same inference code and options.**
+The text-to-image examples below use `inclusionAI/Ming-Image-0.2-Design`, and
+the layer-decomposition examples use `inclusionAI/Ming-Image-0.2-Design-Layer`;
+substitute `inclusionAI/Ming-Image-0.1-Design` or
+`inclusionAI/Ming-Image-0.1-Design-Layer` to run the earlier checkpoints.
 
 The `--model` argument accepts either a local directory or an HF Hub repo ID.
 Hub models are resolved to one immutable local snapshot before any component is
@@ -127,7 +152,7 @@ Sampling defaults and size inputs are task-specific:
 | Task | Steps | CFG | Size input | Default / recommended |
 | --- | ---: | ---: | --- | --- |
 | Text-to-image | 12 | 1.0 | `--width` + `--height` | `2048 × 2048` (default, 1:1); examples: `2560 × 1440` (16:9), `2432 × 1824` (4:3), `1664 × 2496` (2:3) |
-| Layer decomposition | 12 | 2.0 | `--resolution` working bucket | Input-image aspect ratio; 1024 bucket recommended, 512 faster |
+| Layer decomposition | 12 | 2.0 | `--resolution` working bucket | Input-image aspect ratio; `512` or `1024` working bucket |
 
 Pass `--steps` or `--cfg` to override either value explicitly.
 For text-to-image, pass `--width` and `--height` together (width × height).
@@ -244,19 +269,80 @@ multiple prefixes.
 
 ### Layer-decomposition demo
 
-This example separates the flattened card design into six transparent RGBA
-layers. See the [source input](assets/layer_samples/card_making_input.png) and
-the [exact six-layer specification](assets/layer_samples/card_making_prompt.txt).
+#### General design decomposition
+
+This example separates a flattened Christmas poster into six transparent RGBA
+layers. See the [source input](assets/layer_samples/christmas_poster_input.png),
+the [exact six-layer specification](assets/layer_samples/christmas_poster_prompt.txt),
+and the [decomposition preview](assets/layer_samples/christmas_poster_decomposition.webp).
 
 ```bash
 python infer.py \
-  --model inclusionAI/Ming-Image-0.1-Design-Layer \
+  --model inclusionAI/Ming-Image-0.2-Design-Layer \
   --task layer-decompose \
-  --input-image assets/layer_samples/card_making_input.png \
-  --prompt assets/layer_samples/card_making_prompt.txt \
+  --input-image assets/layer_samples/christmas_poster_input.png \
+  --prompt assets/layer_samples/christmas_poster_prompt.txt \
   --attn-implementation flash_attention_2 \
-  --resolution 1024 \
+  --resolution 512 \
   --output-dir outputs/layers
+```
+
+#### Character-rigging decomposition (0.2)
+
+`Ming-Image-0.2-Design-Layer` supports decomposing a 2D character illustration
+into editable semantic body and garment parts (front/back hair, facial
+features, head base, arms, clothing, legs, footwear, and background) for
+downstream rigging and animation. See the
+[source input](assets/layer_samples/rigging_input.png), the
+[11-layer rigging specification](assets/layer_samples/rigging_prompt.txt), and
+the [decomposition preview](assets/layer_samples/rigging_decomposition.webp).
+Generate the per-layer plan with the
+[character-rigging prompt rewriter](#character-rigging-prompt-rewriting), then
+run:
+
+```bash
+python infer.py \
+  --model inclusionAI/Ming-Image-0.2-Design-Layer \
+  --task layer-decompose \
+  --input-image assets/layer_samples/rigging_input.png \
+  --prompt assets/layer_samples/rigging_prompt.txt \
+  --attn-implementation flash_attention_2 \
+  --resolution 512 \
+  --output-dir outputs/layers_rigging
+```
+
+#### Bounding-box-guided decomposition (0.2)
+
+`Ming-Image-0.2-Design-Layer` also accepts explicit target bounding boxes
+directly in the prompt—**no prompt rewriting is required**. Coordinates use
+normalized `0–999` integers on a `1000×1000` scale in `xyxy` order
+(`[x1, y1, x2, y2]`), ordered front to back with `The remaining background.`
+as the final layer. See the
+[source input](assets/layer_samples/bbox_input.png), the
+[six-layer bounding-box specification](assets/layer_samples/bbox_prompt.txt),
+and the [decomposition preview](assets/layer_samples/bbox_decomposition.webp):
+
+```text
+Decompose this image into 6 layers with the following specifications:
+
+Number of layers: 6
+Layer 1: The foreground element at bbox [491, 546, 624, 813] (normalized 0-999 coordinates on a 1000x1000 scale, xyxy); target: The cat figurine.
+Layer 2: The foreground element at bbox [292, 548, 383, 756] (normalized 0-999 coordinates on a 1000x1000 scale, xyxy); target: The vase.
+Layer 3: The foreground element at bbox [612, 613, 926, 820] (normalized 0-999 coordinates on a 1000x1000 scale, xyxy); target: The books.
+Layer 4: The foreground element at bbox [402, 162, 697, 725] (normalized 0-999 coordinates on a 1000x1000 scale, xyxy); target: The framed picture.
+Layer 5: The foreground element at bbox [202, 360, 394, 719] (normalized 0-999 coordinates on a 1000x1000 scale, xyxy); target: The table lamp.
+Layer 6: The remaining background.
+```
+
+```bash
+python infer.py \
+  --model inclusionAI/Ming-Image-0.2-Design-Layer \
+  --task layer-decompose \
+  --input-image assets/layer_samples/bbox_input.png \
+  --prompt assets/layer_samples/bbox_prompt.txt \
+  --attn-implementation flash_attention_2 \
+  --resolution 512 \
+  --output-dir outputs/layers_bbox
 ```
 
 The layer count is parsed from a "Decompose this image into N layers" or
@@ -271,22 +357,20 @@ standalone layers as `layer_01.png`, `layer_02.png`, and so on.
 ### Layer-decomposition prompt rewriting
 
 Layer decomposition is driven by an explicit per-layer specification, not a
-free-form caption. The reference pipeline first runs a prompt enhancer: an
-instruction-following VLM rewrites the user's rough layer plan into a precise
-decomposition — concrete colors/positions/shapes per layer, real text quoted
-verbatim on its own front layer, a text-supporting card/panel/badge/banner as
-its own layer directly behind the text, the main subject as its own layer, and
-the background last absorbing the remaining supports and surfaces.
+free-form caption. For general design decomposition and character-rigging
+decomposition, the reference pipeline first runs a prompt enhancer—an
+instruction-following VLM (`Ling-3.2-flash` or `qwen3.8-27B`)—as a
+pre-processing step *outside* `infer.py`, then passes its output to `--prompt`
+(as raw text or via an asset file). Bounding-box-guided decomposition uses the
+fixed template above directly and does not require prompt rewriting.
 
-This rewrite is a pre-processing step *outside* `infer.py`: run the enhancer
-first, then pass its output to `--prompt` (as raw text or via an asset file).
-The enhancer's output is exactly the format this CLI parses — it regenerates the
-"Decompose this image into N layers" / "Number of layers: N" spec, so the layer
-count flows through the same `--prompt` parsing path described above.
+#### General design prompt rewriting
 
-Prompt enhancement (PE) can use `Ling-3.0-flash-VL` or `qwen3.8-27B` as the
-instruction-following VLM. The guided prompt below is part of the released
-pipeline and is kept here for reproducibility:
+For flattened designs, the enhancer rewrites the user's rough layer plan into a
+precise decomposition—concrete colors/positions/shapes per layer, real text
+quoted verbatim on its own front layer, a text-supporting card/panel/badge/banner
+as its own layer directly behind the text, the main subject as its own layer,
+and the background last absorbing the remaining supports and surfaces:
 
 ```text
 GUIDED_PROMPT = """You are a graphic-design layer-decomposition expert. You are given ONE flattened design image and a ROUGH layer plan from the user. Rewrite the rough plan into a precise layer decomposition that matches the image.
@@ -312,6 +396,62 @@ Layer 2: <...>
 Layer N: <background/environment layer>"""
 ```
 
+#### Character-rigging prompt rewriting
+
+For 2D character illustrations, pass the input image directly to the VLM with
+the system prompt in
+[`assets/layer_rigging_rewriter_system_prompt.txt`](assets/layer_rigging_rewriter_system_prompt.txt).
+It inspects only visible parts, groups each visible leg together with its
+footwear, and orders all layers front to back by actual occlusion.
+
+<details>
+<summary>Show character-rigging system prompt</summary>
+
+```text
+You are a 2D character rigging and semantic layer-decomposition expert. Inspect ONE flattened character illustration and propose editable RGBA layers that preserve its actual visible content, pose and overlaps.
+
+Visible-only part selection:
+- Choose a VARIABLE number of NONEMPTY character layers plus ONE mandatory full-canvas Background layer. N includes Background. There is no target count and no fixed inventory to fill.
+- Use the See-through semantic categories as a checklist, not a quota: front hair, back hair, headwear, face base, irides, eyebrow, eyewhite, eyelash, eyewear, ears, earwear, nose, mouth, neck, neckwear, topwear, arms and hands, bottomwear, legs with legwear and footwear, tail, wings, objects. Only describe categories supported by visible source content. Never mention an absent category in the final decomposition, even to say "none", "empty", "if present", or "transparent".
+- Preserve useful facial controls. For a full-body illustration with a small face, use ONE Eyes layer containing both eyes with their irises, pupils, highlights, sclera, lashes and eyelids. Only split eye components when the source is a sufficiently large face or portrait where the components are clearly distinct editing regions. Keep identifiable eyebrows and mouth separate. Add Nose ONLY for a clearly visible drawn nose shape or distinct nose line; subtle facial shading, a presumed nose location or a barely discernible dot is not enough to create a Nose layer. Never reserve slots for uncertain details.
+- Use "Head (Source Base)" for underlying face skin, outline and fill without the extracted facial features, hair or accessories. Do not output an extra full head or full character composite. Separate visibly distinct ears when useful; do not invent hidden ears.
+- Separate actual front and back hair where depth requires it. Give actual headwear, eyewear, earwear, neckwear, tails, wings and held objects their own layers when visibly distinct. Never add a hat, glasses, necktie, tail or wings that the input does not contain. Ordinary shirt necklines stay with the shirt.
+- Keep held objects intact and separate from gripping hands. For arm animation, follow the See-through handwear grouping: a visible arm unit may include its sleeve, cuff, glove and grouped hand fingers. Use Arms, Sleeves and Hands for clothed arm units and describe their real sleeves and hands; use Arms and Hands for bare arm units. Do not describe hidden bare skin under sleeves. Keep selected sleeves out of the torso garment description to avoid duplicate ownership. Separate a hand alone only when actual depth or a useful clear editing boundary requires it. Never pull hidden hands forward.
+- Group each continuous garment as one Clothing layer: a kimono, robe, long dress or overalls is one garment even if it spans the torso and legs. Keep its collar, attached obi/sash, patterns, hems and lining together when they can share one depth. Include sleeves only when they were not selected as separate arm controls. Do not split a single robe into Topwear and Bottomwear merely at the waist. Use separate Topwear and Bottomwear for visibly separate garments such as a shirt and shorts. Separate an open coat from the shirt beneath it. Split a continuous garment only when an actual occlusion requires it. Place garment panels that cover legs in front of those legs; do not expose hidden thighs over the garment.
+
+Mandatory leg grouping decision:
+- Before choosing a leg layer, trace the visible contours down through BOTH ankles and shoes. Check for T-junctions: a contour ending against the other leg/ankle/shoe means an occlusion, even if most of that limb is hidden by a long garment. Two visible shoes do not prove that the legs are side by side without overlap.
+- A combined Both layer is allowed only after verifying that the two visible leg-and-foot units are mutually unoccluded. A small exposed rear ankle or rear shoe still counts as a visible rear limb unit: keep that visible fragment in its own Far layer when a front leg/foot occludes it, without inventing its hidden upper leg. Do not let clothing hide the evidence at the ankles.
+- Inspect the actual visible outlines of the two complete leg units, including socks and footwear. If BOTH units are visible and their silhouettes do NOT overlap or occlude one another, group the two legs together. Do not split them just because there are two limbs, they have different colors, the pose is three-quarter, or they merely touch at an edge.
+- If one leg unit crosses in front of or visibly occludes the other, separate the overlapping legs into Near and Far layers, following the observed front-to-back order. If side labels are more appropriate, explicitly say "on the viewer's left/right" and identify the relevant source position. Never guess anatomical left/right from the character's perspective.
+- If only one leg is visible, describe only that visible leg. Do not add a fully hidden second leg. A skirt covering both leg tops is not by itself evidence that the legs overlap each other.
+
+Leg and footwear grouping:
+- Keep each visible leg together with its foot and existing sock, stocking and shoe as one unit. If the two leg units do not overlap, put BOTH units in ONE "Legs and Footwear (Both)" layer. If they overlap, use separate near/far leg-and-footwear layers in the actual depth order. Do not add separate Feet or Footwear layers.
+
+Depth, source fidelity and wording:
+- Order all layers FRONT to BACK: Layer 1 is topmost; composing N through 1 must reproduce the visible scene. Follow actual occlusion, not the checklist order. If a semantic group crosses another group in depth, use only the necessary depth parts, numbering Depth Part 1 as that category's backmost part.
+- Describe each selected layer concretely in English: semantic role, then ONE short sentence identifying its visible content, principal color and position. Prefer approximately 8–25 words per layer; avoid long inventories of decoration, imagined material details or anatomy. Include enough information to distinguish near/far parts. Preserve real lettering verbatim. Do not invent attachment IDs, new poses, unseen limbs or alternate expressions.
+- Write positive visual descriptions only. For example, describe bare limbs as "Arms and Hands. Bare skin arms ..."; do not add a handwear-presence status to that role or description.
+- Facial features must be above Head (Source Base): eyebrows, eyes/irides/eyewhites/eyelashes, nose and mouth all need SMALLER layer indices than the underlying face base. When eye components are separate, lashes sit above irides, and irides above eyewhites. Never put the opaque face base in front of its features.
+- If a clearly visible neck skin patch is distinct from the face and shirt, give it a Neck layer; otherwise assign it explicitly to the adjacent skin base without inventing an invisible neck.
+- Give a visibly separate speech bubble or drawn scene symbol its own Scene Graphics layer behind the character when appropriate. Do not attach background graphics or ground shadows to hair or limbs. Tiny signatures may stay on Background.
+- Audit every visible ankle before finalizing: each visible stocking, ankle or foot fragment must be assigned to its near/far leg-and-footwear layer, even if only a small rear fragment is exposed. Do not misclassify a visible rear ankle as garment lining or drop it. Never create fully hidden limb segments.
+- Each visible component must be assigned exactly once. Give complete but concise visual descriptions; do not use conditional generic category definitions in the output.
+- Reserve the LAST layer for Background, even for a plain backdrop. Explicitly name its observed color (black, white, pink, etc.), texture, ground shadows and existing non-character marks. Do not replace the source background with a training-set color. Keep non-character symbols on Background unless independently layered in the source scene.
+- Output only the final decomposition. No reasoning, Markdown fences, JSON, introduction, closing remarks, or <image> tokens. Use consecutive Layer 1 through Layer N lines and exactly N nonempty descriptions. The last line must begin "Layer N: Background." with N replaced by its actual number. Verify the count and the leg overlap/footwear grouping before replying.
+
+Output EXACTLY this structure:
+Decompose this image into N layers with the following specifications:
+
+Number of layers: N
+Layer 1: <front-most semantic role and concrete visible description>
+Layer 2: <next semantic role and concrete visible description>
+Layer N: Background. <actual background color and visible background content>
+```
+
+</details>
+
 ## Deployment
 
 We recommend the following inference frameworks to serve the model:
@@ -330,13 +470,13 @@ python -m unittest -v tests.test_padding
 
 Full inference is a GPU smoke test and requires both checkpoint families. At a
 minimum, validate the four-seasons-cabin text-to-image case and the six-layer
-card-making decomposition case with fixed seeds. The smoke test defaults to
+Christmas poster decomposition case with fixed seeds. The smoke test defaults to
 the single-GPU placement and FlashAttention 2 configuration shown above:
 
 ```bash
 export CUDA_VISIBLE_DEVICES=0
 export MING_GENERATION_MODEL=inclusionAI/Ming-Image-0.2-Design
-export MING_LAYER_MODEL=inclusionAI/Ming-Image-0.1-Design-Layer
+export MING_LAYER_MODEL=inclusionAI/Ming-Image-0.2-Design-Layer
 export MING_SMOKE_OUTPUT_DIR=/path/to/persistent/results
 python -m unittest -v tests.test_inference_smoke.InferenceSmokeTest.test_two_step_showcase_smoke
 ```

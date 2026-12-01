@@ -20,14 +20,23 @@ README and runnable demos.
   and [`model_cards/ming-image-0.2-design-spatial-design.webp`](./model_cards/ming-image-0.2-design-spatial-design.webp)
   are animated slideshows of e-commerce, web, and spatial design examples
   in the 0.2 Design gallery.
+- [`model_cards/ming-image-0.2-design-layer-poster.webp`](./model_cards/ming-image-0.2-design-layer-poster.webp),
+  [`model_cards/ming-image-0.2-design-layer-rigging.webp`](./model_cards/ming-image-0.2-design-layer-rigging.webp),
+  and [`model_cards/ming-image-0.2-design-layer-bbox.webp`](./model_cards/ming-image-0.2-design-layer-bbox.webp)
+  are the general poster, character-rigging, and bounding-box-guided
+  decomposition showcases in the 0.2 Design-Layer gallery.
 - [`t2i_samples/`](./t2i_samples/) contains text-to-image examples. Its
   `transparent_rgba/` subdirectory contains examples with an alpha channel.
-- [`layer_samples/`](./layer_samples/) contains the input, layer specification,
-  and decomposition preview used by the layer-decomposition demo.
+- [`layer_samples/`](./layer_samples/) contains the inputs, layer specifications
+  (general design, character rigging, and bounding-box guided), and
+  decomposition previews used by the layer-decomposition demos.
 - [`t2i_four_seasons_cabin_prompt.json`](./t2i_four_seasons_cabin_prompt.json)
   is the structured prompt used by the text-to-image demo and smoke test.
 - [`t2i_rewriter_system_prompt.txt`](./t2i_rewriter_system_prompt.txt) is the
   system prompt for optional text-to-image prompt rewriting.
+- [`layer_rigging_rewriter_system_prompt.txt`](./layer_rigging_rewriter_system_prompt.txt)
+  is the system prompt for optional character-rigging layer-decomposition prompt
+  rewriting.
 - [`layer_decompose_5layers.txt`](./layer_decompose_5layers.txt) is a compact
   layer-decomposition prompt example.
 
