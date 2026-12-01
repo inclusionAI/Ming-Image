@@ -1,0 +1,31 @@
+README.md
+  s_55082bfdff0d16::t_1ec7dc51f7a5dc 4-6,10-11,16-19,71-90,138-142,155,272-277,281,283-284,286,290-347,360-373,399-454,473,479
+assets/README.md
+  s_55082bfdff0d16::t_39145f0fa4131a 23-27,30-32,37-39
+assets/layer_rigging_rewriter_system_prompt.txt
+  s_55082bfdff0d16::t_e40b30f34cf7cb 1-40
+assets/layer_samples/bbox_prompt.txt
+  s_55082bfdff0d16::t_111602327ba6c7 4-9
+assets/layer_samples/christmas_poster_prompt.txt
+  s_55082bfdff0d16::t_a6257ed2da525f 1-9
+assets/layer_samples/rigging_prompt.txt
+  s_55082bfdff0d16::t_75226877277778 1-14
+tests/test_inference_smoke.py
+  s_55082bfdff0d16::t_52e45746198c0b 41-42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "859376435bb8215184ee83cdb861ae61a65c3e71",
+  "prompts": {},
+  "sessions": {
+    "s_55082bfdff0d16": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21365-0f4a-7e82-b75a-593a2bd33dc9",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "weilong.cwl <weilong.cwl@antgroup.com>"
+    }
+  }
+}
