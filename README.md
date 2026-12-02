@@ -499,3 +499,11 @@ Legacy packages that predate the component metadata are loaded strictly from
 a root `inference_profile.json` during the compatibility window; when both
 exist, the component configs are authoritative and any disagreement with the
 legacy file is an error.
+
+## Use with DiffSynth-Studio
+
+[DiffSynth-Studio](https://github.com/modelscope/DiffSynth-Studio) supports
+standard and low-VRAM inference for **Ming-Image-0.2-Design**, as well as full
+and LoRA fine-tuning. See the
+[Ming-Image examples](https://github.com/modelscope/DiffSynth-Studio/tree/main/examples/ming_image)
+for inference and training scripts.
