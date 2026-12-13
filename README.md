@@ -507,3 +507,7 @@ standard and low-VRAM inference for **Ming-Image-0.2-Design**, as well as full
 and LoRA fine-tuning. See the
 [Ming-Image examples](https://github.com/modelscope/DiffSynth-Studio/tree/main/examples/ming_image)
 for inference and training scripts.
+
+## Run on macOS / Apple Silicon (MLX)
+
+[Phosphene (光幻 Phosphene)](https://github.com/mrbizarro/Phosphene) ([website / 中文](https://phosphene.video/zh/), MIT open source) runs **Ming-Image-0.2-Design** natively via Apple MLX on Apple Silicon Macs (M1–M6, from 16 GB unified memory for 1 MP and 24 GB+ for 4 MP) for offline text-to-image and 4-channel transparent RGBA PNG generation.
